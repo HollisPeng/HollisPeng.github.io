@@ -13,7 +13,6 @@ export const profile = {
   currently: [
     'Studying generative AI through energy-based models and variational methods.',
     'Building and refining personal projects.',
-    'Learning Python, Java, probability, and discrete mathematics.',
   ],
 };
 
@@ -41,8 +40,8 @@ export const skills: {
     items: [
       { name: 'Calculus' },
       { name: 'Linear Algebra' },
-      { name: 'Probability', learning: true },
-      { name: 'Discrete Mathematics', learning: true },
+      { name: 'Probability' },
+      { name: 'Discrete Mathematics' },
     ],
   },
   {
@@ -50,8 +49,8 @@ export const skills: {
     accent: 'green',
     items: [
       { name: 'C' },
-      { name: 'Python', learning: true },
-      { name: 'Java', learning: true },
+      { name: 'Python' },
+      { name: 'Java' },
     ],
   },
   {
