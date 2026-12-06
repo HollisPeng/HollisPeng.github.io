@@ -1,12 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RepositoryList from '../components/home/RepositoryList.astro';
 import EnergyLandscape from '../components/home/EnergyLandscape.astro';
-import { profile, featuredProjects, skills } from '../data/profile';
-import rawSnapshot from '../data/github-projects.json';
-import { readSnapshot, formatDate } from '../lib/github';
+import { profile, skills } from '../data/profile';
 
-const snapshot = readSnapshot(rawSnapshot);
 const [currentFocus, ...currentNotes] = profile.currently;
 ---
 <BaseLayout
@@ -31,10 +27,7 @@ const [currentFocus, ...currentNotes] = profile.currently;
           <span class="chip chip-yellow">Variational Inference</span>
         </div>
         <div class="hero-links">
-          <a class="button" href="#work">
-            View selected work <span aria-hidden="true">↓</span>
-          </a>
-          <a class="button button-tonal" href="/models">
+          <a class="button" href="/models">
             AI Models Frontier <span aria-hidden="true">→</span>
           </a>
           <a
@@ -55,107 +48,6 @@ const [currentFocus, ...currentNotes] = profile.currently;
           An energy landscape E(x), with a Langevin dynamics trajectory settling into a low-energy basin.
         </figcaption>
       </figure>
-    </section>
-
-    <section id="work" class="work section" aria-labelledby="work-title">
-      <div class="section-heading">
-        <div>
-          <span class="section-eyebrow">Engineering & Research</span>
-          <h2 id="work-title">Selected Work</h2>
-        </div>
-        <p class="section-note">Ordered by scope and technical impact</p>
-      </div>
-      <div class="featured-grid">
-        {featuredProjects.map((project, index) => {
-          const metadata = project.owner
-            ? undefined
-            : snapshot.featured.find(repo => repo.name === project.repository);
-          const url = project.repository
-            ? `https://github.com/${project.owner ?? 'HollisPeng'}/${project.repository}`
-            : undefined;
-          return (
-            <article class:list={['featured-project', { lead: index === 0 }]}>
-              <div class="project-top">
-                <span class="project-index" aria-hidden="true">
-                  0{index + 1}
-                </span>
-                <span class="project-role">{project.role}</span>
-              </div>
-              <h3>
-                {url ? (
-                  <a href={url} target="_blank" rel="noopener noreferrer">
-                    {project.title}
-                    <span class="project-arrow" aria-hidden="true">↗</span>
-                  </a>
-                ) : (
-                  project.title
-                )}
-              </h3>
-              <div class="project-body">
-                <p>{project.description}</p>
-                <div class="metadata">
-                  {metadata?.language && (
-                    <span class="chip chip-neutral">{metadata.language}</span>
-                  )}
-                  {project.tags?.map(tag => (
-                    <span class="chip chip-neutral">{tag}</span>
-                  ))}
-                  {metadata && (
-                    <span class="meta-time">
-                      Updated{' '}
-                      <time datetime={metadata.updatedAt}>
-                        {formatDate(metadata.updatedAt)}
-                      </time>
-                    </span>
-                  )}
-                </div>
-                {url && (
-                  <div class="project-links">
-                    <a
-                      class="project-link"
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} on GitHub`}
-                    >
-                      View on GitHub <span aria-hidden="true">↗</span>
-                    </a>
-                    {project.pullRequest && (
-                      <a
-                        class="project-link"
-                        href={`${url}/pull/${project.pullRequest}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View my pull request to ${project.title}`}
-                      >
-                        Pull request <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-
-    <section class="more-section" aria-labelledby="more-title">
-      <div class="more-heading">
-        <div class="more-title-wrap">
-          <span class="google-dots google-dots-xs" aria-hidden="true">
-            <span class="g-dot g-blue"></span>
-            <span class="g-dot g-red"></span>
-            <span class="g-dot g-yellow"></span>
-            <span class="g-dot g-green"></span>
-          </span>
-          <h2 id="more-title">More on GitHub</h2>
-        </div>
-        <a href={profile.github} target="_blank" rel="noopener noreferrer">
-          All repositories <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <RepositoryList repositories={snapshot.repositories} />
     </section>
 
     <section id="about" class="section split-section" aria-labelledby="about-title">

@@ -8,7 +8,6 @@
 }
 
 .hero > *,
-.featured-grid > *,
 .skills-grid > * {
   min-width: 0;
 }
@@ -231,287 +230,10 @@
   text-align: center;
 }
 
-/* Sections & Headings */
+/* Sections */
 .section {
   border-top: 1px solid var(--rule-subtle);
   scroll-margin-top: 84px;
-}
-
-.section-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px 24px;
-  padding-block: 36px 26px;
-}
-
-.section-note {
-  color: var(--ink-muted);
-  font-size: 0.875rem;
-}
-
-/* Selected Work Cards (Material 3 Surface Cards) */
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.featured-project {
-  display: flex;
-  flex-direction: column;
-  padding: 26px 28px 22px;
-  background: var(--surface);
-  border: 1px solid var(--rule-subtle);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform 160ms ease,
-    border-color 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.featured-project:hover {
-  border-color: var(--border-hover);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
-.project-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 28px;
-}
-
-.project-index {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--surface-container-low);
-  color: var(--google-blue);
-  font: 600 0.8rem/1 var(--mono);
-}
-
-.project-role {
-  padding: 4px 12px;
-  color: var(--ink-secondary);
-  background: var(--surface-container-low);
-  border-radius: var(--radius-pill);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.featured-project h3 {
-  font-size: 1.375rem;
-  font-weight: 650;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.featured-project h3 a {
-  text-decoration: none;
-}
-
-.project-arrow {
-  display: inline-block;
-  margin-left: 0.35em;
-  color: var(--google-blue);
-  font-size: 0.78em;
-  transition: transform 160ms ease;
-}
-
-.featured-project h3 a:hover .project-arrow {
-  transform: translate(2px, -2px);
-}
-
-.project-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  margin-top: 12px;
-}
-
-.project-body > p {
-  max-width: 62ch;
-  color: var(--ink-secondary);
-  font-size: 0.9375rem;
-}
-
-.metadata {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  color: var(--ink-muted);
-  font: 0.78rem/1.5 var(--mono);
-}
-
-.meta-time {
-  color: var(--ink-muted);
-}
-
-.featured-project .metadata {
-  margin-top: auto;
-  padding-top: 20px;
-}
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin-top: 10px;
-}
-
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  color: var(--google-blue);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.project-link:hover {
-  color: var(--google-blue-dark);
-  text-decoration: underline;
-}
-
-/* Lead Featured Project Card (Google Tonal Blue Hero Card) */
-.featured-project.lead {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  column-gap: clamp(28px, 4.5vw, 64px);
-  padding: 32px 36px;
-  background: var(--lead-card-bg);
-  border: 1px solid var(--lead-card-border);
-  border-radius: var(--radius-large);
-}
-
-.lead .project-top {
-  grid-column: 1 / -1;
-  margin-bottom: 32px;
-}
-
-.lead .project-index {
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-}
-
-.lead .project-role {
-  color: var(--google-blue-dark);
-  background: var(--surface);
-  border: 1px solid var(--lead-card-border);
-}
-
-.featured-project.lead h3 {
-  align-self: end;
-  font-size: clamp(2rem, 3.8vw, 2.85rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.lead .project-body {
-  justify-content: flex-end;
-  margin-top: 0;
-}
-
-.lead .project-body > p {
-  color: var(--ink-secondary);
-  font-size: 1.02rem;
-}
-
-/* More on GitHub Section */
-.more-section {
-  margin-block: 18px clamp(52px, 6.5vw, 84px);
-  padding: 16px 26px;
-  background: var(--surface);
-  border: 1px solid var(--rule-subtle);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-}
-
-.more-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-}
-
-.more-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.more-heading h2 {
-  font-size: 0.95rem;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-
-.more-heading > a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  color: var(--google-blue);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.empty-state {
-  margin-block: 8px 6px;
-  color: var(--ink-muted);
-}
-
-.repository-list {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.repository-card {
-  padding: 18px 20px;
-  background: var(--surface-dim);
-  border: 1px solid var(--rule-subtle);
-  border-radius: var(--radius-small);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.repository-card h3 {
-  font-size: 1rem;
-  font-weight: 620;
-}
-
-.repository-card h3 a {
-  text-decoration: none;
-}
-
-.repository-card p {
-  margin-top: 6px;
-  color: var(--ink-secondary);
-  font-size: 0.875rem;
-}
-
-.repository-card .metadata {
-  margin-top: 14px;
 }
 
 /* Split Sections: About, Skills, Currently, Contact */
@@ -716,25 +438,10 @@
   color: var(--ink);
 }
 
-@media (max-width: 1000px) {
-  .featured-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .repository-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
-  }
-
-  .featured-project.lead {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 16px;
   }
 }
 
@@ -751,8 +458,6 @@
     gap: 16px;
   }
 
-  .featured-project,
-  .featured-project.lead,
   .about-panel,
   .currently {
     padding: 22px 20px;

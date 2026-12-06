@@ -8,10 +8,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "sync": "node scripts/sync-github-projects.mjs",
     "check": "astro check",
-    "test": "node --test tests/github.test.mjs tests/frontier.test.mjs tests/structure.test.mjs",
-    "build": "npm run sync && astro build",
+    "test": "node --test tests/frontier.test.mjs tests/structure.test.mjs",
+    "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {

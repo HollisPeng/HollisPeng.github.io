@@ -53,8 +53,6 @@
   --rule: #dadce0;
   --rule-subtle: #e2e8f0;
   --border-hover: #a8c7fa;
-  --lead-card-bg: linear-gradient(135deg, #e8f0fe 0%, #f4f7fc 60%, #ffffff 100%);
-  --lead-card-border: #c2d7fa;
   --landscape-bg: linear-gradient(180deg, #f8fafd 0%, #eff4fb 100%);
   --grid-stroke: #dfe6f2;
   --grid-stroke-subtle: #eef2f8;
@@ -129,8 +127,6 @@
     --rule: #3c4043;
     --rule-subtle: #2d3034;
     --border-hover: #669df6;
-    --lead-card-bg: linear-gradient(135deg, #1b263b 0%, #1c222d 60%, #1e1f22 100%);
-    --lead-card-border: #334e7b;
     --landscape-bg: linear-gradient(180deg, #181b22 0%, #12151b 100%);
     --grid-stroke: #283040;
     --grid-stroke-subtle: #22262e;
@@ -186,8 +182,6 @@
   --rule: #3c4043;
   --rule-subtle: #2d3034;
   --border-hover: #669df6;
-  --lead-card-bg: linear-gradient(135deg, #1b263b 0%, #1c222d 60%, #1e1f22 100%);
-  --lead-card-border: #334e7b;
   --landscape-bg: linear-gradient(180deg, #181b22 0%, #12151b 100%);
   --grid-stroke: #283040;
   --grid-stroke-subtle: #22262e;
